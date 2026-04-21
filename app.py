@@ -113,7 +113,10 @@ def get_supabase() -> Client:
     if not url or not key:
         st.error("⚠️ Configura SUPABASE_URL y SUPABASE_KEY en el archivo .env")
         st.stop()
-    return create_client(url, key)
+    client = create_client(url, key)
+    # Apuntar al schema "ml" en todas las llamadas a la API REST
+    client.schema("ml")
+    return client
 
 supabase = get_supabase()
 
